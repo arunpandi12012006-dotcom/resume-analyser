@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analyzer - AI-Powered ATS Analysis</title>
+    <meta name="description"
+        content="Optimize your resume with AI-powered ATS analysis. Get instant scores, keyword optimization, and expert feedback to land your dream job.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Supabase Client (REST API - no CDN needed) -->
+    <script src="supabase-config.js"></script>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <rect width="32" height="32" rx="8" fill="url(#logo-gradient)" />
+                        <path d="M16 8L20 12H18V20H14V12H12L16 8Z" fill="white" />
+                        <path d="M10 22H22V24H10V22Z" fill="white" />
+                        <defs>
+                            <linearGradient id="logo-gradient" x1="0" y1="0" x2="32" y2="32">
+                                <stop offset="0%" stop-color="#667eea" />
+                                <stop offset="100%" stop-color="#764ba2" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span class="logo-text">ResumeCheck</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#features">Features</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="login.html" class="btn-secondary">Login</a>
+                    <a href="#analyzer" class="btn-primary">Try Free</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="badge">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M8 0L10 6L16 8L10 10L8 16L6 10L0 8L6 6L8 0Z" fill="currentColor" />
+                        </svg>
+                        <span>AI-POWERED ANALYSIS</span>
+                    </div>
+                    <h1>Beat the ATS and Land Your <span class="gradient-text">Dream Job</span></h1>
+                    <p class="hero-description">Optimize your resume with our AI-powered ATS analysis platform. Get an
+                        instant score and expert feedback to bypass automated filters.</p>
+                    <div class="hero-buttons">
+                        <a href="#analyzer" class="btn-primary btn-large">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 2L12 8L18 10L12 12L10 18L8 12L2 10L8 8L10 2Z" fill="currentColor" />
+                            </svg>
+                            Analyze My Resume
+                        </a>
+                        <a href="#demo" class="btn-outline btn-large">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path
+                                    d="M10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18Z"
+                                    stroke="currentColor" stroke-width="2" />
+                                <path d="M8 7L13 10L8 13V7Z" fill="currentColor" />
+                            </svg>
+                            Watch Demo
+                        </a>
+                    </div>
+                    <div class="social-proof">
+                        <div class="avatars">
+                            <div class="avatar" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            </div>
+                            <div class="avatar" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            </div>
+                            <div class="avatar" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            </div>
+                            <div class="avatar" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            </div>
+                        </div>
+                        <p>Joined by <strong>10,000+</strong> job seekers this month</p>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="score-card">
+                        <div class="score-header">
+                            <h3>Resume Analysis</h3>
+                            <span class="status-badge">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                    <circle cx="6" cy="6" r="6" fill="#10b981" />
+                                    <path d="M4 6L5.5 7.5L8.5 4.5" stroke="white" stroke-width="1.5"
+                                        stroke-linecap="round" />
+                                </svg>
+                                Complete
+                            </span>
+                        </div>
+                        <div class="score-display">
+                            <div class="score-circle">
+                                <svg class="score-ring" viewBox="0 0 120 120">
+                                    <circle cx="60" cy="60" r="54" fill="none" stroke="#e5e7eb" stroke-width="8" />
+                                    <circle cx="60" cy="60" r="54" fill="none" stroke="url(#score-gradient)"
+                                        stroke-width="8" stroke-dasharray="339.292" stroke-dashoffset="33.929"
+                                        stroke-linecap="round" transform="rotate(-90 60 60)" />
+                                    <defs>
+                                        <linearGradient id="score-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#667eea" />
+                                            <stop offset="100%" stop-color="#764ba2" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                                <div class="score-value">
+                                    <span class="score-number">94</span>
+                                    <span class="score-total">/100</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="score-stats">
+                            <div class="stat-item">
+                                <div class="stat-bar">
+                                    <div class="stat-fill"
+                                        style="width: 95%; background: linear-gradient(90deg, #10b981 0%, #34d399 100%);">
+                                    </div>
+                                </div>
+                                <div class="stat-label">
+                                    <span>Keywords</span>
+                                    <strong>95%</strong>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-bar">
+                                    <div class="stat-fill"
+                                        style="width: 88%; background: linear-gradient(90deg, #3b82f6 0%, #60a5fa 100%);">
+                                    </div>
+                                </div>
+                                <div class="stat-label">
+                                    <span>Format</span>
+                                    <strong>88%</strong>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-bar">
+                                    <div class="stat-fill"
+                                        style="width: 92%; background: linear-gradient(90deg, #8b5cf6 0%, #a78bfa 100%);">
+                                    </div>
+                                </div>
+                                <div class="stat-label">
+                                    <span>Content</span>
+                                    <strong>92%</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-bg-gradient"></div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path
+                                d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
+                                stroke="white" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number">500K+</h3>
+                        <p class="stat-label">Resumes Analyzed</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M13 10V3L4 14H11V21L20 10H13Z" stroke="white" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number">92%</h3>
+                        <p class="stat-label">Interview Success Rate</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path
+                                d="M17 20H22V18C22 16.3431 20.6569 15 19 15C18.0444 15 17.1931 15.4468 16.6438 16.1429M17 20H7M17 20V18C17 17.3438 16.8736 16.717 16.6438 16.1429M7 20H2V18C2 16.3431 3.34315 15 5 15C5.95561 15 6.80686 15.4468 7.35625 16.1429M7 20V18C7 17.3438 7.12642 16.717 7.35625 16.1429M7.35625 16.1429C8.0935 14.301 9.89482 13 12 13C14.1052 13 15.9065 14.301 16.6438 16.1429M15 7C15 8.65685 13.6569 10 12 10C10.3431 10 9 8.65685 9 7C9 5.34315 10.3431 4 12 4C13.6569 4 15 5.34315 15 7ZM21 10C21 11.1046 20.1046 12 19 12C17.8954 12 17 11.1046 17 10C17 8.89543 17.8954 8 19 8C20.1046 8 21 8.89543 21 10ZM7 10C7 11.1046 6.10457 12 5 12C3.89543 12 3 11.1046 3 10C3 8.89543 3.89543 8 5 8C6.10457 8 7 8.89543 7 10Z"
+                                stroke="white" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number">150+</h3>
+                        <p class="stat-label">Partner Companies</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Analyzer Section -->
+    <section id="analyzer" class="analyzer-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Analyze Your Resume</h2>
+                <p>Upload your resume and get instant AI-powered feedback</p>
+            </div>
+
+            <div class="analyzer-container">
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="resumeFile" accept=".pdf,.doc,.docx" hidden>
+                    <div class="upload-content">
+                        <div class="upload-icon">
+                            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                                <circle cx="32" cy="32" r="32" fill="url(#upload-gradient)" opacity="0.1" />
+                                <path d="M32 20V44M32 20L24 28M32 20L40 28" stroke="url(#upload-gradient)"
+                                    stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M20 44H44" stroke="url(#upload-gradient)" stroke-width="3"
+                                    stroke-linecap="round" />
+                                <defs>
+                                    <linearGradient id="upload-gradient" x1="0" y1="0" x2="64" y2="64">
+                                        <stop offset="0%" stop-color="#667eea" />
+                                        <stop offset="100%" stop-color="#764ba2" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <h3>Upload Your Resume</h3>
+                        <p>Drag and drop your resume file here or click to browse</p>
+                        <button class="btn-primary" onclick="document.getElementById('resumeFile').click()">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 4V16M10 4L6 8M10 4L14 8" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                            Select File
+                        </button>
+                        <span class="file-info">Supports PDF and DOCX (Max 10MB)</span>
+                    </div>
+                </div>
+
+                <div class="job-description-area">
+                    <label for="jobDescription">Job Description (Optional)</label>
+                    <textarea id="jobDescription"
+                        placeholder="Paste the job description here to get tailored analysis and keyword matching..."></textarea>
+                    <button class="btn-primary btn-analyze" id="analyzeBtn" disabled>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 2L12 8L18 10L12 12L10 18L8 12L2 10L8 8L10 2Z" fill="currentColor" />
+                        </svg>
+                        Analyze Resume
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Section (Initially Hidden) -->
+            <div class="results-container" id="resultsContainer" style="display: none;">
+                <div class="results-header">
+                    <h3>Analysis Results</h3>
+                    <div class="results-actions">
+                        <button class="btn-secondary" onclick="exportReport()">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path
+                                    d="M14 10V12.6667C14 13.0203 13.8595 13.3594 13.6095 13.6095C13.3594 13.8595 13.0203 14 12.6667 14H3.33333C2.97971 14 2.64057 13.8595 2.39052 13.6095C2.14048 13.3594 2 13.0203 2 12.6667V10"
+                                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                                <path d="M11.3333 5.33333L8 2L4.66667 5.33333" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M8 2V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                            </svg>
+                            Export Report
+                        </button>
+                        <button class="btn-outline" onclick="resetAnalyzer()">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path
+                                    d="M2 8C2 4.68629 4.68629 2 8 2C11.3137 2 14 4.68629 14 8C14 11.3137 11.3137 14 8 14C5.79086 14 3.83566 12.8643 2.75 11.1429"
+                                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                                <path d="M2 11.5V11.5C2 10.6716 2.67157 10 3.5 10H4" stroke="currentColor"
+                                    stroke-width="1.5" stroke-linecap="round" />
+                            </svg>
+                            Analyze Another
+                        </button>
+                    </div>
+                </div>
+
+                <div class="results-grid">
+                    <!-- Overall Score -->
+                    <div class="result-card score-overview">
+                        <h4>Overall ATS Score</h4>
+                        <div class="large-score-circle">
+                            <svg class="large-score-ring" viewBox="0 0 200 200">
+                                <circle cx="100" cy="100" r="90" fill="none" stroke="#e5e7eb" stroke-width="12" />
+                                <circle cx="100" cy="100" r="90" fill="none" stroke="url(#result-gradient)"
+                                    stroke-width="12" stroke-dasharray="565.487" stroke-dashoffset="56.549"
+                                    stroke-linecap="round" transform="rotate(-90 100 100)" class="score-animation" />
+                                <defs>
+                                    <linearGradient id="result-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#667eea" />
+                                        <stop offset="100%" stop-color="#764ba2" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div class="large-score-value">
+                                <span class="large-score-number" id="overallScore">0</span>
+                                <span class="large-score-total">/100</span>
+                            </div>
+                        </div>
+                        <p class="score-verdict" id="scoreVerdict">Excellent! Your resume is ATS-optimized</p>
+                    </div>
+
+                    <!-- Category Scores -->
+                    <div class="result-card">
+                        <h4>Category Breakdown</h4>
+                        <div class="category-scores">
+                            <div class="category-item">
+                                <div class="category-header">
+                                    <span class="category-name">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                            <path d="M8 2L10 6L14 8L10 10L8 14L6 10L2 8L6 6L8 2Z" fill="#10b981" />
+                                        </svg>
+                                        Keywords Match
+                                    </span>
+                                    <span class="category-score">95%</span>
+                                </div>
+                                <div class="category-bar">
+                                    <div class="category-fill"
+                                        style="width: 95%; background: linear-gradient(90deg, #10b981 0%, #34d399 100%);">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="category-item">
+                                <div class="category-header">
+                                    <span class="category-name">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                            <path d="M8 2L10 6L14 8L10 10L8 14L6 10L2 8L6 6L8 2Z" fill="#3b82f6" />
+                                        </svg>
+                                        Format & Structure
+                                    </span>
+                                    <span class="category-score">88%</span>
+                                </div>
+                                <div class="category-bar">
+                                    <div class="category-fill"
+                                        style="width: 88%; background: linear-gradient(90deg, #3b82f6 0%, #60a5fa 100%);">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="category-item">
+                                <div class="category-header">
+                                    <span class="category-name">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                            <path d="M8 2L10 6L14 8L10 10L8 14L6 10L2 8L6 6L8 2Z" fill="#8b5cf6" />
+                                        </svg>
+                                        Content Quality
+                                    </span>
+                                    <span class="category-score">92%</span>
+                                </div>
+                                <div class="category-bar">
+                                    <div class="category-fill"
+                                        style="width: 92%; background: linear-gradient(90deg, #8b5cf6 0%, #a78bfa 100%);">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="category-item">
+                                <div class="category-header">
+                                    <span class="category-name">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                            <path d="M8 2L10 6L14 8L10 10L8 14L6 10L2 8L6 6L8 2Z" fill="#f59e0b" />
+                                        </svg>
+                                        Experience Relevance
+                                    </span>
+                                    <span class="category-score">90%</span>
+                                </div>
+                                <div class="category-bar">
+                                    <div class="category-fill"
+                                        style="width: 90%; background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Key Strengths -->
+                    <div class="result-card">
+                        <h4>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 2L12.5 7.5L18 10L12.5 12.5L10 18L7.5 12.5L2 10L7.5 7.5L10 2Z"
+                                    fill="#10b981" />
+                            </svg>
+                            Key Strengths
+                        </h4>
+                        <ul class="insights-list strengths">
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="8" cy="8" r="8" fill="#10b981" />
+                                    <path d="M5 8L7 10L11 6" stroke="white" stroke-width="2" stroke-linecap="round" />
+                                </svg>
+                                <span>Strong keyword alignment with job requirements (95% match)</span>
+                            </li>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="8" cy="8" r="8" fill="#10b981" />
+                                    <path d="M5 8L7 10L11 6" stroke="white" stroke-width="2" stroke-linecap="round" />
+                                </svg>
+                                <span>Well-structured sections with clear headings</span>
+                            </li>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="8" cy="8" r="8" fill="#10b981" />
+                                    <path d="M5 8L7 10L11 6" stroke="white" stroke-width="2" stroke-linecap="round" />
+                                </svg>
+                                <span>Quantifiable achievements with metrics</span>
+                            </li>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="8" cy="8" r="8" fill="#10b981" />
+                                    <path d="M5 8L7 10L11 6" stroke="white" stroke-width="2" stroke-linecap="round" />
+                                </svg>
+                                <span>Relevant technical skills prominently displayed</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Areas for Improvement -->
+                    <div class="result-card">
+                        <h4>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path
+                                    d="M10 6V11M10 14H10.01M18 10C18 14.4183 14.4183 18 10 18C5.58172 18 2 14.4183 2 10C2 5.58172 5.58172 2 10 2C14.4183 2 18 5.58172 18 10Z"
+                                    stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                            Areas for Improvement
+                        </h4>
+                        <ul class="insights-list improvements">
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="8" cy="8" r="8" fill="#f59e0b" />
+                                    <path d="M8 4V9M8 11H8.01" stroke="white" stroke-width="2" stroke-linecap="round" />
+                                </svg>
+                                <span>Add more industry-specific keywords: "Agile", "Scrum", "CI/CD"</span>
+                            </li>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="8" cy="8" r="8" fill="#f59e0b" />
+                                    <path d="M8 4V9M8 11H8.01" stroke="white" stroke-width="2" stroke-linecap="round" />
+                                </svg>
+                                <span>Include a professional summary at the top</span>
+                            </li>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="8" cy="8" r="8" fill="#f59e0b" />
+                                    <path d="M8 4V9M8 11H8.01" stroke="white" stroke-width="2" stroke-linecap="round" />
+                                </svg>
+                                <span>Expand on leadership and team collaboration experience</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Missing Keywords -->
+                    <div class="result-card full-width">
+                        <h4>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M9 2L11 8L17 10L11 12L9 18L7 12L1 10L7 8L9 2Z" fill="#667eea" />
+                            </svg>
+                            Recommended Keywords to Add
+                        </h4>
+                        <div class="keywords-grid">
+                            <span class="keyword-tag">Agile Methodology</span>
+                            <span class="keyword-tag">Scrum Master</span>
+                            <span class="keyword-tag">CI/CD Pipeline</span>
+                            <span class="keyword-tag">Cloud Architecture</span>
+                            <span class="keyword-tag">Microservices</span>
+                            <span class="keyword-tag">DevOps</span>
+                            <span class="keyword-tag">API Development</span>
+                            <span class="keyword-tag">Test Automation</span>
+                            <span class="keyword-tag">Performance Optimization</span>
+                            <span class="keyword-tag">Cross-functional Teams</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose Our ATS Analysis?</h2>
+                <p>Our platform uses proprietary machine learning models trained on millions of successful job
+                    applications</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <path d="M16 4L20 12L28 16L20 20L16 28L12 20L4 16L12 12L16 4Z" fill="white" />
+                        </svg>
+                    </div>
+                    <h3>AI Scoring</h3>
+                    <p>Get an instant ATS compatibility score based on the specific industry-standard ATS algorithms
+                        used by Fortune 500 companies.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <path d="M8 16L14 22L24 10" stroke="white" stroke-width="3" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <h3>Keyword Optimization</h3>
+                    <p>We compare your resume against job descriptions to bridge the gap and ensure maximum keyword
+                        coverage.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <rect x="6" y="6" width="20" height="20" rx="2" stroke="white" stroke-width="2.5" />
+                            <path d="M6 12H26M12 6V26" stroke="white" stroke-width="2.5" />
+                        </svg>
+                    </div>
+                    <h3>Format Checking</h3>
+                    <p>We score your resume's format to ensure it's perfectly readable by automated parsers.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <path
+                                d="M16 28C22.6274 28 28 22.6274 28 16C28 9.37258 22.6274 4 16 4C9.37258 4 4 9.37258 4 16C4 22.6274 9.37258 28 16 28Z"
+                                stroke="white" stroke-width="2.5" />
+                            <path d="M16 10V16L20 20" stroke="white" stroke-width="2.5" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <h3>Instant Analysis</h3>
+                    <p>Get comprehensive feedback in seconds, not days. No waiting, no hassle.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <path
+                                d="M28 16C28 22.6274 22.6274 28 16 28M28 16C28 9.37258 22.6274 4 16 4M28 16H4M16 28C9.37258 28 4 22.6274 4 16M16 28C18.2091 28 20 22.6274 20 16C20 9.37258 18.2091 4 16 4M16 28C13.7909 28 12 22.6274 12 16C12 9.37258 13.7909 4 16 4M4 16C4 9.37258 9.37258 4 16 4"
+                                stroke="white" stroke-width="2.5" />
+                        </svg>
+                    </div>
+                    <h3>Industry-Specific</h3>
+                    <p>Tailored analysis for different industries and job roles to maximize relevance.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <path d="M16 4V28M16 4L8 12M16 4L24 12" stroke="white" stroke-width="2.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <h3>Actionable Insights</h3>
+                    <p>Get specific, actionable recommendations to improve your resume's performance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to optimize your career?</h2>
+                <p>Stop guessing and start getting interviews. Join thousands of successful professionals who used
+                    ResumeCheck to secure their next role.</p>
+                <div class="cta-buttons">
+                    <a href="#analyzer" class="btn-primary btn-large">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 2L12 8L18 10L12 12L10 18L8 12L2 10L8 8L10 2Z" fill="currentColor" />
+                        </svg>
+                        Analyze Resume Free
+                    </a>
+                    <a href="#pricing" class="btn-outline-white btn-large">View Pricing Plans</a>
+                </div>
+            </div>
+        </div>
+        <div class="cta-bg-gradient"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <rect width="32" height="32" rx="8" fill="url(#footer-logo-gradient)" />
+                            <path d="M16 8L20 12H18V20H14V12H12L16 8Z" fill="white" />
+                            <path d="M10 22H22V24H10V22Z" fill="white" />
+                            <defs>
+                                <linearGradient id="footer-logo-gradient" x1="0" y1="0" x2="32" y2="32">
+                                    <stop offset="0%" stop-color="#667eea" />
+                                    <stop offset="100%" stop-color="#764ba2" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <span class="logo-text">ResumeCheck</span>
+                    </div>
+                    <p>AI-powered intelligence to navigate the modern recruitment landscape.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Product</h4>
+                        <a href="#features">ATS Checker</a>
+                        <a href="#analyzer">Resume Builder</a>
+                        <a href="#pricing">Cover Letter AI</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <a href="#">Blog</a>
+                        <a href="#">Resume Samples</a>
+                        <a href="#">Career Guide</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <a href="#">About Us</a>
+                        <a href="#">Contact</a>
+                        <a href="#">Privacy</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ResumeCheck Inc. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Demo Video Modal -->
+    <div id="videoModal" class="modal-overlay">
+        <div class="modal-container video-modal">
+            <button class="close-modal" id="closeVideo">&times;</button>
+            <div class="video-wrapper">
+                <div id="player"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal removed in favor of login.html -->
+
+    <script src="script.js"></script>
+</body>
+
+</html>

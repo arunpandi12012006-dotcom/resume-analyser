@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - ResumeCheck AI</title>
+    <meta name="description"
+        content="Sign in to your ResumeCheck account to access AI-powered resume analysis and career tools.">
+    <link rel="stylesheet" href="login-styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Supabase Client (REST API - no CDN needed) -->
+    <script src="supabase-config.js"></script>
+</head>
+
+<body>
+    <!-- Background Elements -->
+    <div class="bg-gradient-1"></div>
+    <div class="bg-gradient-2"></div>
+    <div class="bg-gradient-3"></div>
+
+    <!-- Main Container -->
+    <div class="login-container">
+        <!-- Left Side - Branding & Info -->
+        <div class="login-left">
+            <div class="branding">
+                <div class="logo">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                        <rect width="48" height="48" rx="12" fill="url(#logo-gradient)" />
+                        <path d="M24 12L30 18H27V30H21V18H18L24 12Z" fill="white" />
+                        <path d="M15 33H33V36H15V33Z" fill="white" />
+                        <defs>
+                            <linearGradient id="logo-gradient" x1="0" y1="0" x2="48" y2="48">
+                                <stop offset="0%" stop-color="#667eea" />
+                                <stop offset="100%" stop-color="#764ba2" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span class="logo-text">ResumeCheck</span>
+                </div>
+                <h1>Welcome Back to Your Career Journey</h1>
+                <p class="subtitle">Access your AI-powered resume analysis dashboard and unlock your career potential.
+                </p>
+
+                <div class="features-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path
+                                    d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <div class="feature-text">
+                            <h3>AI-Powered Analysis</h3>
+                            <p>Get instant feedback on your resume</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M13 10V3L4 14H11V21L20 10H13Z" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="feature-text">
+                            <h3>ATS Optimization</h3>
+                            <p>Beat applicant tracking systems</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path
+                                    d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <div class="feature-text">
+                            <h3>Expert Insights</h3>
+                            <p>Actionable recommendations</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-number">500K+</span>
+                        <span class="stat-label">Resumes Analyzed</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">92%</span>
+                        <span class="stat-label">Success Rate</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">150+</span>
+                        <span class="stat-label">Partner Companies</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Login/Signup Forms -->
+        <div class="login-right">
+            <!-- ===== SIGN IN FORM ===== -->
+            <div class="login-form-container" id="signInPanel">
+                <div class="form-header">
+                    <h2>Sign In</h2>
+                    <p>Enter your credentials to access your account</p>
+                </div>
+
+                <form class="login-form" id="loginForm">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path
+                                    d="M3 4H17C17.5523 4 18 4.44772 18 5V15C18 15.5523 17.5523 16 17 16H3C2.44772 16 2 15.5523 2 15V5C2 4.44772 2.44772 4 3 4Z"
+                                    stroke="currentColor" stroke-width="1.5" />
+                                <path d="M2 5L10 10L18 5" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" />
+                            </svg>
+                            <input type="email" id="email" name="email" placeholder="you@example.com" required
+                                autocomplete="email">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <rect x="4" y="8" width="12" height="9" rx="2" stroke="currentColor"
+                                    stroke-width="1.5" />
+                                <path d="M7 8V6C7 4.34315 8.34315 3 10 3C11.6569 3 13 4.34315 13 6V8"
+                                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                            </svg>
+                            <input type="password" id="password" name="password" placeholder="Enter your password"
+                                required autocomplete="current-password">
+                            <button type="button" class="toggle-password" onclick="togglePassword()">
+                                <svg class="eye-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path
+                                        d="M10 7C8.34315 7 7 8.34315 7 10C7 11.6569 8.34315 13 10 13C11.6569 13 13 11.6569 13 10C13 8.34315 11.6569 7 10 7Z"
+                                        stroke="currentColor" stroke-width="1.5" />
+                                    <path
+                                        d="M10 3C5 3 1.73 6.11 1 10C1.73 13.89 5 17 10 17C15 17 18.27 13.89 19 10C18.27 6.11 15 3 10 3Z"
+                                        stroke="currentColor" stroke-width="1.5" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" name="remember">
+                            <span class="checkmark"></span>
+                            <span class="checkbox-label">Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-password">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-full">
+                        <span class="btn-text">Sign In</span>
+                        <svg class="btn-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M4 10H16M16 10L12 6M16 10L12 14" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+
+                    <div class="divider">
+                        <span>or</span>
+                    </div>
+
+                    <button type="button" class="btn-signup-outline btn-full" onclick="showSignUp()">
+                        <svg class="btn-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        <span class="btn-text">Create New Account</span>
+                    </button>
+
+                    <div class="divider">
+                        <span>or continue with</span>
+                    </div>
+
+                    <div class="social-login">
+                        <button type="button" class="btn-social">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path
+                                    d="M18.1713 8.36202H17.5V8.33325H10V11.6666H14.7096C14.0225 13.6069 12.1763 14.9999 10 14.9999C7.23875 14.9999 5 12.7612 5 9.99992C5 7.23867 7.23875 4.99992 10 4.99992C11.2746 4.99992 12.4342 5.48075 13.3171 6.26617L15.6742 3.909C14.1858 2.52209 12.195 1.66659 10 1.66659C5.39792 1.66659 1.66667 5.39784 1.66667 9.99992C1.66667 14.602 5.39792 18.3333 10 18.3333C14.6021 18.3333 18.3333 14.602 18.3333 9.99992C18.3333 9.44117 18.2758 8.89575 18.1713 8.36202Z"
+                                    fill="#FFC107" />
+                                <path
+                                    d="M2.6275 6.12117L5.36542 8.129C6.10625 6.29492 7.90042 4.99992 10 4.99992C11.2746 4.99992 12.4342 5.48075 13.3171 6.26617L15.6742 3.909C14.1858 2.52209 12.195 1.66659 10 1.66659C6.79917 1.66659 4.02334 3.47367 2.6275 6.12117Z"
+                                    fill="#FF3D00" />
+                                <path
+                                    d="M10 18.3333C12.1525 18.3333 14.1083 17.5095 15.5871 16.1712L13.0079 13.9874C12.1431 14.6452 11.0864 15.0009 10 15C7.83254 15 5.99212 13.6179 5.29879 11.6891L2.58337 13.7829C3.96046 16.4816 6.76129 18.3333 10 18.3333Z"
+                                    fill="#4CAF50" />
+                                <path
+                                    d="M18.1713 8.36202H17.5V8.33325H10V11.6666H14.7096C14.3809 12.5902 13.7889 13.3972 13.0067 13.9879L13.0079 13.9871L15.5871 16.1708C15.4046 16.3366 18.3333 14.1666 18.3333 9.99992C18.3333 9.44117 18.2758 8.89575 18.1713 8.36202Z"
+                                    fill="#1976D2" />
+                            </svg>
+                            <span>Google</span>
+                        </button>
+                        <button type="button" class="btn-social">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path
+                                    d="M10 0C4.477 0 0 4.477 0 10C0 14.42 2.865 18.17 6.839 19.49C7.339 19.58 7.521 19.28 7.521 19.02C7.521 18.78 7.513 18.14 7.508 17.31C4.726 17.91 4.139 15.97 4.139 15.97C3.685 14.81 3.029 14.51 3.029 14.51C2.121 13.89 3.098 13.9 3.098 13.9C4.101 13.97 4.629 14.93 4.629 14.93C5.521 16.45 6.97 16.01 7.539 15.76C7.631 15.11 7.889 14.67 8.175 14.42C5.955 14.17 3.62 13.31 3.62 9.48C3.62 8.39 4.01 7.5 4.649 6.8C4.546 6.55 4.203 5.53 4.747 4.15C4.747 4.15 5.586 3.89 7.497 5.19C8.31 4.97 9.157 4.86 10 4.855C10.843 4.86 11.69 4.97 12.504 5.19C14.414 3.89 15.252 4.15 15.252 4.15C15.797 5.53 15.453 6.55 15.351 6.8C15.991 7.5 16.38 8.39 16.38 9.48C16.38 13.32 14.041 14.17 11.813 14.42C12.172 14.73 12.491 15.34 12.491 16.27C12.491 17.6 12.479 18.67 12.479 19.02C12.479 19.28 12.659 19.58 13.167 19.49C17.138 18.17 20 14.42 20 10C20 4.477 15.523 0 10 0Z"
+                                    fill="#181717" />
+                            </svg>
+                            <span>GitHub</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- ===== SIGN UP FORM ===== -->
+            <div class="login-form-container hidden" id="signUpPanel">
+                <div class="form-header">
+                    <h2>Create Account</h2>
+                    <p>Start your free resume analysis journey</p>
+                </div>
+
+                <form class="login-form" id="signUpForm">
+                    <div class="form-group">
+                        <label for="signupName">Full Name</label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path
+                                    d="M10 10C12.2091 10 14 8.20914 14 6C14 3.79086 12.2091 2 10 2C7.79086 2 6 3.79086 6 6C6 8.20914 7.79086 10 10 10Z"
+                                    stroke="currentColor" stroke-width="1.5" />
+                                <path d="M3 18C3 14.134 6.13401 11 10 11C13.866 11 17 14.134 17 18"
+                                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                            </svg>
+                            <input type="text" id="signupName" name="fullName" placeholder="John Doe" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupEmail">Email Address</label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path
+                                    d="M3 4H17C17.5523 4 18 4.44772 18 5V15C18 15.5523 17.5523 16 17 16H3C2.44772 16 2 15.5523 2 15V5C2 4.44772 2.44772 4 3 4Z"
+                                    stroke="currentColor" stroke-width="1.5" />
+                                <path d="M2 5L10 10L18 5" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" />
+                            </svg>
+                            <input type="email" id="signupEmail" name="email" placeholder="you@example.com" required
+                                autocomplete="email">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <rect x="4" y="8" width="12" height="9" rx="2" stroke="currentColor"
+                                    stroke-width="1.5" />
+                                <path d="M7 8V6C7 4.34315 8.34315 3 10 3C11.6569 3 13 4.34315 13 6V8"
+                                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                            </svg>
+                            <input type="password" id="signupPassword" name="password" placeholder="Min 6 characters"
+                                required autocomplete="new-password" oninput="updatePasswordStrength(this.value)">
+                        </div>
+                        <div class="password-strength" id="passwordStrength">
+                            <div class="strength-bars">
+                                <div class="strength-bar" id="strengthBar1"></div>
+                                <div class="strength-bar" id="strengthBar2"></div>
+                                <div class="strength-bar" id="strengthBar3"></div>
+                                <div class="strength-bar" id="strengthBar4"></div>
+                            </div>
+                            <span class="strength-text" id="strengthText"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupConfirmPassword">Confirm Password</label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path
+                                    d="M9 12L11 14L15 10M5 8V6C5 3.79086 6.79086 2 9 2H11C13.2091 2 15 3.79086 15 6V8M4 8H16C16.5523 8 17 8.44772 17 9V17C17 17.5523 16.5523 18 16 18H4C3.44772 18 3 17.5523 3 17V9C3 8.44772 3.44772 8 4 8Z"
+                                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <input type="password" id="signupConfirmPassword" name="confirmPassword"
+                                placeholder="Re-enter password" required autocomplete="new-password">
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" name="terms" id="termsCheckbox" required>
+                            <span class="checkmark"></span>
+                            <span class="checkbox-label">I agree to the <a href="#" class="terms-link">Terms of
+                                    Service</a> & <a href="#" class="terms-link">Privacy Policy</a></span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-full btn-signup">
+                        <span class="btn-text">Create Account</span>
+                        <svg class="btn-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </button>
+
+                    <p class="signup-text">
+                        Already have an account? <a href="#" class="signup-link"
+                            onclick="showSignIn(); return false;">Sign in</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Google Account Selector Modal (Simulated) -->
+    <div id="googleModal" class="google-auth-modal">
+        <div class="google-modal-content">
+            <div class="google-header">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path
+                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                        fill="#4285F4" />
+                    <path
+                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                        fill="#34A853" />
+                    <path
+                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"
+                        fill="#FBBC05" />
+                    <path
+                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                        fill="#EA4335" />
+                </svg>
+                <h3>Choose an account</h3>
+                <p>to continue to <span>ResumeCheck</span></p>
+            </div>
+
+            <div class="account-list">
+                <div class="account-item" onclick="selectGoogleAccount('Arun Kumar', 'arun.kumar@gmail.com')">
+                    <div class="account-avatar">A</div>
+                    <div class="account-info">
+                        <span class="account-name">Arun Kumar</span>
+                        <span class="account-email">arun.kumar@gmail.com</span>
+                    </div>
+                </div>
+                <div class="account-item" onclick="selectGoogleAccount('John Doe', 'john.doe@gmail.com')">
+                    <div class="account-avatar" style="background: #7b1fa2;">J</div>
+                    <div class="account-info">
+                        <span class="account-name">John Doe</span>
+                        <span class="account-email">john.doe@gmail.com</span>
+                    </div>
+                </div>
+                <div class="account-item divider">
+                    <div class="account-avatar guest">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div class="account-info">
+                        <span class="account-name">Use another account</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="google-footer">
+                <p>To continue, Google will share your name, email address, language preference, and profile picture
+                    with ResumeCheck.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Facebook Account Selector Modal (Simulated) -->
+    <div id="facebookModal" class="facebook-auth-modal">
+        <div class="facebook-modal-content">
+            <div class="facebook-header">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <path
+                        d="M40 20C40 8.9543 31.0457 0 20 0C8.9543 0 0 8.9543 0 20C0 29.9856 7.32744 38.2619 16.875 39.7641V25.7812H11.8008V20H16.875V15.5891C16.875 10.58 19.8569 7.8125 24.4172 7.8125C26.5997 7.8125 28.8828 8.20312 28.8828 8.20312V13.125H26.3603C23.8781 13.125 23.125 14.6657 23.125 16.2483V20H28.6719L27.7852 25.7812H23.125V39.7641C32.6726 38.2619 40 29.9856 40 20Z"
+                        fill="#1877F2" />
+                    <path
+                        d="M27.7852 25.7812L28.6719 20H23.125V16.2483C23.125 14.6657 23.8781 13.125 26.3603 13.125H28.8828V8.20312C28.8828 8.20312 26.5997 7.8125 24.4172 7.8125C19.8569 7.8125 16.875 10.58 16.875 15.5891V20H11.8008V25.7812H16.875V39.7641C17.9044 39.9258 18.9427 40 20 40C21.0573 40 22.0956 39.9258 23.125 39.7641V25.7812H27.7852Z"
+                        fill="white" />
+                </svg>
+                <h3>Log in with Facebook</h3>
+                <p>ResumeCheck is requesting access to your name and profile picture.</p>
+            </div>
+
+            <div class="fb-account-list">
+                <div class="fb-account-item" onclick="selectFacebookAccount('Arun Kumar', 'arun.k@fb.com')">
+                    <div class="fb-avatar-container">
+                        <img src="https://ui-avatars.com/api/?name=Arun+Kumar&background=1877F2&color=fff" alt="Arun">
+                    </div>
+                    <div class="fb-account-info">
+                        <span class="fb-name">Arun Kumar</span>
+                        <span class="fb-status">Continue as Arun</span>
+                    </div>
+                    <div class="fb-chevron">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M9 18l6-6-6-6"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="fb-account-item secondary"
+                    onclick="showNotification('Other account selection coming soon', 'info')">
+                    <span class="fb-other">Not you? Log in to another account</span>
+                </div>
+            </div>
+
+            <div class="fb-footer">
+                <div class="fb-buttons">
+                    <button class="fb-btn-cancel"
+                        onclick="document.getElementById('facebookModal').classList.remove('active')">Cancel</button>
+                    <button class="fb-btn-continue"
+                        onclick="selectFacebookAccount('Arun Kumar', 'arun.k@fb.com')">Continue</button>
+                </div>
+                <p class="fb-policy">By continuing, ResumeCheck will receive access to the information you provide.
+                    <span>Learn more</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Success Modal -->
+    <div id="signupSuccessModal" class="signup-success-modal">
+        <div class="success-modal-content">
+            <div class="success-icon">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <path d="M10 20L17 27L30 14" stroke="white" stroke-width="4" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </div>
+            <h3>Account Created!</h3>
+            <p id="successMessage">Your account has been created successfully. You can now sign in with your
+                credentials.</p>
+            <button class="btn-primary" onclick="closeSuccessModal()">
+                <span class="btn-text">Continue to Sign In</span>
+                <svg class="btn-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M4 10H16M16 10L12 6M16 10L12 14" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="login-script.js"></script>
+</body>
+
+</html>
